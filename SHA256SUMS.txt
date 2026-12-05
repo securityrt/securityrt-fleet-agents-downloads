@@ -1,0 +1,3 @@
+87b281d048b3bf97b1759830fa1395e9b9a608a2ae95bd83c66838613ad0364b  Fleet-Agent-PowerShell.zip
+95fcaa3936bd270282fee48480cdfc5b087f30a31cd6479a6eea7845190c41ac  Fleet-Agent-Linux-macOS.zip
+70003a68cbb84672ff568c6b2fd761f94babd8c543695017d888a5fdb7a936fd  Fleet-Agent-Linux-macOS.tar.gz

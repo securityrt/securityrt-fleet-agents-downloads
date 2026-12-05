@@ -1,7 +1,7 @@
 ﻿#requires -Version 5.1
 [CmdletBinding()]
 param(
-    [string]$HubUrl = 'wss://fleet.securityrt.com/api/fleet/ws',
+    [string]$HubUrl = ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('d3NzOi8vZmxlZXQuc2VjdXJpdHlydC5jb20vYXBpL2ZsZWV0L3dz'))),
     [string]$Token = $env:SECURITYRT_AGENT_TOKEN,
     [ValidatePattern('^(latest|v\d+\.\d+\.\d+)$')][string]$ReleaseVersion = 'latest',
     [ValidateRange(1,86400)][int]$HeartbeatInterval = 30,

@@ -98,7 +98,7 @@ def main(argv=None):
     parser.add_argument('--release-version', default='latest')
     known, forwarded = parser.parse_known_args(argv)
     if '--help' in forwarded or '-h' in forwarded:
-        print('Uso: sh install.sh [--release-version latest|v0.1.0] --hub-url URL --token TOKEN [opcoes do agente]')
+        print('Uso: sh install.sh [--release-version latest|v0.1.1] --token TOKEN [--hub-url URL] [opcoes do agente]')
         print('Tambem aceita SECURITYRT_AGENT_TOKEN. Requer Python 3.9+. Execute sem sudo.')
         return 0
     if os.geteuid() == 0:

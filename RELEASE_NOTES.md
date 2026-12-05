@@ -1,4 +1,28 @@
-# Fleet Agents v0.1.0
+# Fleet Agents v0.1.1
+
+A URL padrao do hub agora fica em Base64 nos agentes e no instalador Windows.
+Ela e decodificada localmente para conectar; o protocolo e o endereco de destino
+permanecem iguais. Os comandos de instalacao podem usar somente o token.
+Base64 e reversivel, nao e criptografia. Configuracoes locais continuam legiveis.
+
+Parametros para outro hub e configuracoes existentes continuam suportados.
+Instalacoes existentes precisam reinstalar para receber os novos scripts.
+O inicio automatico continua por usuario; no Windows a tarefa inicia no login,
+com janela oculta, e nao reinicia automaticamente apos falha do processo.
+
+Os pacotes nao incluem tokens ou identidades de hosts. Windows/macOS nao foram
+executados nativamente no ambiente Linux de preparacao. Os testes locais usam
+protocolo em memoria, processos reais e gerenciadores de servicos simulados;
+nao houve validacao com o hub de producao.
+Passaram 27 testes Unix e 26 testes de distribuicao e publicacao simulada,
+incluindo decodificacao do destino e preservacao de configuracoes existentes.
+
+Os pacotes anteriores permanecem publicados; a codificacao desta versao nao
+remove o endereco que ja apareceu nas distribuicoes anteriores.
+
+## Historico
+
+### Fleet Agents v0.1.0
 
 Distribuição inicial dos agentes Windows, Linux e macOS, sem alterações na
 lógica de execução. O protocolo fleet permanece na versão 1 e a identificação

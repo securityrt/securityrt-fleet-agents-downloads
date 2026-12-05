@@ -4,7 +4,40 @@ Pacotes públicos dos agentes Windows, Linux e macOS. Este repositório contém
 instruções e checksums; os pacotes estão em **Releases**. Os scripts dentro dos
 pacotes são legíveis e podem ser baixados sem login.
 
-## Download
+## Instalar direto pelo terminal
+
+Linux/macOS: requer Python 3.9+, acesso HTTPS e uma sessão de usuário. Execute
+sem sudo. O instalador baixa a Release estável mais recente, confere o SHA-256
+e instala o serviço usando a conta atual:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/securityrt/securityrt-fleet-agents-downloads/main/install.sh -o /tmp/securityrt-install.sh &&
+sh /tmp/securityrt-install.sh --hub-url 'wss://fleet.securityrt.com/api/fleet/ws' --token 'SEU_TOKEN'
+```
+
+Também pode usar `SECURITYRT_AGENT_TOKEN` no lugar de `--token`.
+Para uma versão específica, acrescente `--release-version v0.1.0`.
+No Linux, o serviço precisa de systemd por usuário; no macOS, uma sessão com
+LaunchAgent. A instalação permite fechar o terminal. O início automático usa
+a sessão do usuário; não é um serviço de sistema antes do login.
+
+Windows: abra PowerShell como Administrador. Baixe e execute o instalador,
+conforme a política de execução permitida na sua máquina:
+
+```powershell
+$installer = Join-Path $env:TEMP 'SecurityRT-install.ps1'
+Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/securityrt/securityrt-fleet-agents-downloads/main/install.ps1' -OutFile $installer
+Unblock-File -LiteralPath $installer
+& $installer -HubUrl 'wss://fleet.securityrt.com/api/fleet/ws' -Token 'SEU_TOKEN'
+```
+
+A tarefa Windows usa o nome `\SecurityRT\FleetAgentPS1` e inicia com janela
+oculta. `Unblock-File` não altera a política de execução da máquina. Se scripts
+estiverem desabilitados, é necessário permitir sua execução pela política local.
+Para fixar a versão no Windows, use `-ReleaseVersion v0.1.0`.
+Os instaladores não incluem tokens e não fazem atualizações automáticas.
+
+## Download manual
 
 | Plataforma | Pacote mais recente | Requisito |
 | --- | --- | --- |
@@ -63,16 +96,26 @@ Linux sem systemd pode usar a ação `run` ou instalar com `--no-autostart`.
 
 ## Remover
 
+Os comandos abaixo usam os caminhos padrão da instalação, inclusive quando
+feita pelo instalador do terminal. Para consultar o estado, troque a ação
+`uninstall` por `status` e retire a opção de apagar a configuração.
+
 Windows, como Administrador:
 
 ```powershell
-.\Fleet-Agent.ps1 uninstall -PurgeConfig
+& "$env:ProgramFiles\SecurityRT Fleet Agent PowerShell\Fleet-Agent.ps1" uninstall -PurgeConfig
 ```
 
-Linux/macOS, com a mesma conta da instalação:
+Linux, com a mesma conta da instalação:
 
 ```sh
-./fleet-agent.sh uninstall --purge-config
+"${XDG_DATA_HOME:-$HOME/.local/share}/securityrt-fleet-agent/fleet-agent.sh" uninstall --purge-config
+```
+
+macOS, com a mesma conta da instalação:
+
+```sh
+"$HOME/Library/Application Support/SecurityRT/FleetAgent/fleet-agent.sh" uninstall --purge-config
 ```
 
 ## Identidade e validação
